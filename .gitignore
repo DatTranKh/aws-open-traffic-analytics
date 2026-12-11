@@ -1,0 +1,25 @@
+# Bảo mật thông tin xác thực AWS (BẮT BUỘC)
+*.pem
+*.ppk
+.aws/
+credentials
+*secret*
+*token*
+.env
+
+# Không đẩy dữ liệu thô & dữ liệu lớn lên GitHub (chỉ lưu trên S3)
+*.csv
+!data_manifest/manifest.csv
+!visualization/outputs/*.csv
+*.parquet
+*.zip
+*.gz
+
+# Môi trường Python & Hệ điều hành
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
