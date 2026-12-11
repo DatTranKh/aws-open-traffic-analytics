@@ -13,14 +13,14 @@
 ## 2. Kiến trúc hệ thống & Luồng dữ liệu
 Hệ thống áp dụng mô hình **Data Lake** tách biệt lưu trữ và tính toán trên Region `us-east-1`:
 1. **Ingestion:** Dữ liệu NYC TLC Yellow Taxi (2019–2020, định dạng CSV, `≥ 5 GB`) và bảng `taxi_zone_lookup.csv` được lưu trữ trên **Amazon S3** (`raw/`, `lookup/`).
-2. **Batch ETL:** Cụm **Amazon EMR** (`emr-6.15.0`, 1 Primary + 2 Core `m4.large`) thực thi ứng dụng **PySpark** (`scripts/traffic_etl.py`) để làm sạch dữ liệu lỗi, tạo đặc trưng thời gian/vận tốc và xuất dữ liệu chuẩn hóa dạng cột **Parquet** (`curated/`, `agg/`).
+2. **Batch ETL:** Cụm **Amazon EMR** (`emr-spark-8.0.0`, 1 Primary + 2 Core `m4.large`) thực thi ứng dụng **PySpark** (`scripts/traffic_etl.py`) để làm sạch dữ liệu lỗi, tạo đặc trưng thời gian/vận tốc và xuất dữ liệu chuẩn hóa dạng cột **Parquet** (`curated/`, `agg/`).
 3. **Catalog & Query:** **AWS Glue Data Catalog** quản lý siêu dữ liệu; **Amazon Athena** thực hiện 10 truy vấn phân tích (`Q01`–`Q10`) độc lập hoàn toàn sau khi cụm EMR đã được hủy (`Terminated`).
 4. **Monitoring & Security:** Giám sát qua **Amazon CloudWatch** & S3 Logs; áp dụng S3 Block Public Access, mã hóa SSE-S3, gắn nhãn `Project`/`Owner` và sử dụng quyền cấp sẵn `LabRole`/`LabInstanceProfile`.
 
 ---
 
 ## 3. Cấu trúc lưu trữ trên Amazon S3
-Bucket: `s3://open-traffic-nyc-taxi-<ten-nhom>-2026/`
+Bucket: `s3://open-traffic-nyc-taxi-2026/`
 * `raw/` — Dữ liệu chuyến đi CSV thô (`≥ 5 GB`)
 * `lookup/` — Bảng ánh xạ vùng địa lý `taxi_zone_lookup.csv`
 * `scripts/` — Mã nguồn PySpark (`test_s3_access.py`, `traffic_etl.py`)
